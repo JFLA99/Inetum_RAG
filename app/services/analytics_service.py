@@ -46,10 +46,10 @@ class AnalyticsService:
                 .order_by("hour")
             )
             messages_by_hour_result = await self.session.execute(messages_by_hour_query)
-            messages_by_hour: List[Dict[str, int]] = [
-                {row.hour.strftime("%Y-%m-%d %H:%M"): row.count}
+            messages_by_hour: Dict[str, int] = {
+                row.hour.strftime("%Y-%m-%d %H:%M"): row.count
                 for row in messages_by_hour_result
-            ]
+            }
 
             avg_answer_length = await self.session.scalar(
                 select(func.avg(func.length(Conversation.content))).where(Conversation.role == "assistant")
